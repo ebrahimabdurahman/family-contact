@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Family Connect - a family information organizer">
+  <title>Family Connect | Family Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Demo sign-in screen. This is not secure production authentication. -->
+  <section id="loginScreen" class="login-screen">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">♥</div>
+      <p class="eyebrow">YOUR PRIVATE FAMILY HUB</p>
+      <h1>Welcome to Family Connect</h1>
+      <p class="muted">Keep the important people and moments close.</p>
+      <label for="loginEmail">Email address</label>
+      <input id="loginEmail" type="email" autocomplete="username" required placeholder="admin@example.com">
+      <label for="loginPassword">Password</label>
+      <div class="password-wrap">
+        <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Enter password">
+        <button type="button" class="text-button" id="togglePassword">Show</button>
+      </div>
+      <button class="button primary full" type="submit">Sign in</button>
+      <p id="loginError" class="form-error" role="alert"></p>
+      <p class="demo-note">Demo: <strong>admin@family.com</strong> / <strong>family123</strong></p>
+    </form>
+  </section>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#overview"><span class="brand-mark small">♥</span><span>Family<span class="brand-light">Connect</span></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-view="overview"><span>⌂</span> Overview</button>
+        <button class="nav-link" data-view="members"><span>♧</span> Family members</button>
+        <button class="nav-link" data-view="events"><span>▦</span> Family events</button>
+        <button class="nav-link" data-view="emergency"><span>✚</span> Emergency contacts</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span>🔒</span><div><strong>Your family space</strong><small>Data is saved in this browser.</small></div></div>
+        <button id="logoutButton" class="nav-link logout"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark small">♥</span> Family Connect</div>
+        <div class="topbar-spacer"></div>
+        <div class="user-chip"><span class="avatar admin-avatar">A</span><span><strong>Family Admin</strong><small>Administrator</small></span></div>
+      </header>
+
+      <section id="view-overview" class="view">
+        <div class="page-heading">
+          <div><p class="eyebrow">FAMILY WORKSPACE</p><h1>Good to see you 👋</h1><p class="muted">A little place to organize the people and moments that matter.</p></div>
+          <button class="button primary" id="quickAddMember">＋ Add family member</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-icon purple">♧</div><div><p>Total members</p><strong id="statMembers">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon green">🎂</div><div><p>Birthdays this month</p><strong id="statBirthdays">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon orange">▦</div><div><p>Upcoming events</p><strong id="statEvents">0</strong></div></article>
+          <article class="stat-card"><div class="stat-icon blue">✚</div><div><p>Emergency contacts</p><strong id="statEmergency">0</strong></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Upcoming birthdays</h2><p class="muted">Celebrate the people you love.</p></div><button class="link-button" data-go="members">View members →</button></div>
+            <div id="birthdayList" class="simple-list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading"><div><h2>Next family events</h2><p class="muted">What is coming up.</p></div><button class="link-button" data-go="events">View events →</button></div>
+            <div id="upcomingEventList" class="simple-list"></div>
+          </section>
+        </div>
+        <section class="panel tip-panel"><div class="tip-icon">💡</div><div><h3>A helpful reminder</h3><p class="muted">Add birthdays, phone numbers and emergency details so your family information is easy to find when you need it.</p></div></section>
+      </section>
+
+      <section id="view-members" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">YOUR PEOPLE</p><h1>Family members</h1><p class="muted">Keep names and contact details organized.</p></div><button class="button primary" id="addMemberButton">＋ Add member</button></div>
+        <div class="toolbar">
+          <input id="memberSearch" class="search-input" type="search" placeholder="Search by name, relationship, phone...">
+          <select id="relationshipFilter" aria-label="Filter by relationship"><option value="">All relationships</option><option>Parent</option><option>Child</option><option>Sibling</option><option>Grandparent</option><option>Spouse</option><option>Other</option></select>
+        </div>
+        <div id="memberGrid" class="member-grid"></div>
+      </section>
+
+      <section id="view-events" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">MAKE MEMORIES</p><h1>Family events</h1><p class="muted">Plan gatherings, celebrations and important dates.</p></div><button class="button primary" id="addEventButton">＋ Add event</button></div>
+        <div id="eventList" class="event-list"></div>
+      </section>
+
+      <section id="view-emergency" class="view hidden">
+        <div class="page-heading"><div><p class="eyebrow">BE PREPARED</p><h1>Emergency contacts</h1><p class="muted">Keep important numbers available to your household.</p></div><button class="button primary" id="addEmergencyButton">＋ Add contact</button></div>
+        <div class="notice">Only add information you have permission to store. For urgent help, contact your local emergency services.</div>
+        <div id="emergencyList" class="emergency-grid"></div>
+      </section>
+
+      <footer class="footer">
+        <span>Family Connect</span><span>Made to keep your family close.</span>
+        <div class="data-actions"><button id="exportButton" class="link-button">Export backup</button><label class="link-button import-label" for="importFile">Import backup</label><input id="importFile" type="file" accept="application/json" hidden></div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Member form -->
+  <dialog id="memberDialog" class="modal">
+    <form id="memberForm" class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow">FAMILY DIRECTORY</p><h2 id="memberDialogTitle">Add family member</h2></div><button type="button" class="icon-button" data-close="memberDialog" aria-label="Close">×</button></div>
+      <input id="memberId" type="hidden">
+      <div class="form-grid">
+        <div class="field full-field"><label for="memberName">Full name *</label><input id="memberName" required maxlength="70" placeholder="e.g. Hana Abdi"></div>
+        <div class="field"><label for="memberRelation">Relationship *</label><select id="memberRelation" required><option value="">Choose one</option><option>Parent</option><option>Child</option><option>Sibling</option><option>Grandparent</option><option>Spouse</option><option>Cousin</option><option>Aunt / Uncle</option><option>Other</option></select></div>
+        <div class="field"><label for="memberBirthday">Birthday</label><input id="memberBirthday" type="date"></div>
+        <div class="field"><label for="memberPhone">Phone number</label><input id="memberPhone" type="tel" maxlength="30" placeholder="+251..."></div>
+        <div class="field"><label for="memberEmail">Email</label><input id="memberEmail" type="email" maxlength="100" placeholder="name@example.com"></div>
+        <div class="field full-field"><label for="memberAddress">Address</label><input id="memberAddress" maxlength="160" placeholder="City or home address"></div>
+        <div class="field full-field"><label for="memberNotes">Notes</label><textarea id="memberNotes" rows="3" maxlength="500" placeholder="Useful details (optional)"></textarea></div>
+      </div>
+      <div class="modal-actions"><button type="button" class="button secondary" data-close="memberDialog">Cancel</button><button class="button primary" type="submit">Save member</button></div>
+    </form>
+  </dialog>
+
+  <!-- Event form -->
+  <dialog id="eventDialog" class="modal">
+    <form id="eventForm" class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow">FAMILY CALENDAR</p><h2 id="eventDialogTitle">Add family event</h2></div><button type="button" class="icon-button" data-close="eventDialog" aria-label="Close">×</button></div>
+      <input id="eventId" type="hidden">
+      <div class="field"><label for="eventTitle">Event name *</label><input id="eventTitle" required maxlength="80" placeholder="e.g. Family dinner"></div>
+      <div class="form-grid">
+        <div class="field"><label for="eventDate">Date *</label><input id="eventDate" type="date" required></div>
+        <div class="field"><label for="eventLocation">Location</label><input id="eventLocation" maxlength="100" placeholder="Where?"></div>
+      </div>
+      <div class="field"><label for="eventNotes">Details</label><textarea id="eventNotes" rows="3" maxlength="500" placeholder="Add a few details..."></textarea></div>
+      <div class="modal-actions"><button type="button" class="button secondary" data-close="eventDialog">Cancel</button><button class="button primary" type="submit">Save event</button></div>
+    </form>
+  </dialog>
+
+  <!-- Emergency form -->
+  <dialog id="emergencyDialog" class="modal">
+    <form id="emergencyForm" class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow">IMPORTANT NUMBERS</p><h2>Add emergency contact</h2></div><button type="button" class="icon-button" data-close="emergencyDialog" aria-label="Close">×</button></div>
+      <input id="emergencyId" type="hidden">
+      <div class="field"><label for="emergencyName">Contact or service name *</label><input id="emergencyName" required maxlength="80" placeholder="e.g. Local clinic"></div>
+      <div class="form-grid">
+        <div class="field"><label for="emergencyRole">Type</label><input id="emergencyRole" maxlength="60" placeholder="Doctor, relative..."></div>
+        <div class="field"><label for="emergencyPhone">Phone number *</label><input id="emergencyPhone" required type="tel" maxlength="30" placeholder="Phone number"></div>
+      </div>
+      <div class="field"><label for="emergencyNotes">Notes</label><textarea id="emergencyNotes" rows="3" maxlength="300" placeholder="When or why to call"></textarea></div>
+      <div class="modal-actions"><button type="button" class="button secondary" data-close="emergencyDialog">Cancel</button><button class="button primary" type="submit">Save contact</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
